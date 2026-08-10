@@ -19,11 +19,12 @@ export function AlphaMark({ className }: { className?: string }) {
 
 export function AlphaLogo({ className }: { className?: string }) {
   return (
-    <div className={`flex items-center gap-2.5 ${className ?? ""}`}>
-      <AlphaMark className="h-8 w-8 shrink-0" />
+    <div className={`flex items-center ${className ?? ""}`}>
+      {/* <AlphaMark className="h-8 w-8 shrink-0" /> */}
+      <img src="/logo-alpha.png" width={80} alt="" />
       <div className="flex flex-col leading-none">
         <span className="text-xl font-bold tracking-tight text-neutral-900">
-          alpha
+          Alpha
         </span>
         <span className="text-[10px] font-medium uppercase tracking-[0.18em] text-neutral-400">
           assessoria

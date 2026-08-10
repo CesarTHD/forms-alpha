@@ -152,7 +152,8 @@ export default function Home() {
       <main className="mx-auto flex w-full max-w-md flex-1 flex-col px-4 py-6">
         {step === "intro" && (
           <div className="flex flex-1 flex-col items-center justify-center py-10 text-center">
-            <AlphaMark className="mb-6 h-16 w-16" />
+            {/* <AlphaMark className="mb-6 h-16 w-16" /> */}
+            <img src="/logo-alpha.png" width={120} alt="" />
             <h1 className="text-2xl font-bold text-neutral-900">
               O que você acha da Alpha?
             </h1>
