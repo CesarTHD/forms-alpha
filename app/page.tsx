@@ -186,11 +186,6 @@ export default function Home() {
                 rightLabel="Com certeza recomendaria"
               />
             </div>
-            <OpenQuestion
-              label="O que mais pesou na sua nota? (opcional)"
-              value={data.nps_comentario}
-              onChange={(v) => set("nps_comentario", v)}
-            />
             <NavButtons
               onBack={() => setStep("intro")}
               onNext={() => setStep("csat")}
@@ -242,11 +237,6 @@ export default function Home() {
               />
             </div>
 
-            <OpenQuestion
-              label="Se pudesse melhorar uma coisa no atendimento, no resultado ou nas entregas, o que seria? (opcional)"
-              value={data.csat_comentario}
-              onChange={(v) => set("csat_comentario", v)}
-            />
             <NavButtons
               onBack={() => setStep("nps")}
               onNext={() => setStep("cev")}
@@ -288,11 +278,6 @@ export default function Home() {
               />
             </div>
 
-            <OpenQuestion
-              label="Como você descreveria, em poucas palavras, o que sente ao ser cliente da Alpha? (opcional)"
-              value={data.cev_comentario}
-              onChange={(v) => set("cev_comentario", v)}
-            />
             <NavButtons
               onBack={() => setStep("csat")}
               onNext={() => setStep("ces")}
@@ -318,11 +303,6 @@ export default function Home() {
                 rightLabel="Muito fácil, resolvido sem esforço"
               />
             </div>
-            <OpenQuestion
-              label="Teve algum momento em que resolver algo com a gente deu mais trabalho do que deveria? (opcional)"
-              value={data.ces_comentario}
-              onChange={(v) => set("ces_comentario", v)}
-            />
             <NavButtons
               onBack={() => setStep("cev")}
               onNext={() => setStep("closing")}
