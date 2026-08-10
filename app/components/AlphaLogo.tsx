@@ -23,10 +23,10 @@ export function AlphaLogo({ className }: { className?: string }) {
       {/* <AlphaMark className="h-8 w-8 shrink-0" /> */}
       <img src="/logo-alpha.png" width={60} alt="" />
       <div className="flex flex-col leading-none">
-        <span className="text-xl font-bold tracking-tight text-neutral-900">
+        <span className="text-xl font-bold tracking-tight text-white">
           Alpha
         </span>
-        <span className="text-[10px] font-medium uppercase tracking-[0.18em] text-neutral-400">
+        <span className="text-[10px] font-medium uppercase tracking-[0.18em] text-neutral-500">
           assessoria
         </span>
       </div>

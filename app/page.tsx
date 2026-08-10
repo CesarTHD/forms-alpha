@@ -49,7 +49,7 @@ const STEP_INDEX: Record<Step, number> = {
 
 function Card({ children }: { children: React.ReactNode }) {
   return (
-    <div className="rounded-2xl border border-neutral-200 bg-white p-6 shadow-sm sm:p-8">
+    <div className="rounded-2xl border border-neutral-800 bg-neutral-900 p-6 shadow-sm sm:p-8">
       {children}
     </div>
   );
@@ -57,7 +57,7 @@ function Card({ children }: { children: React.ReactNode }) {
 
 function SectionLabel({ children }: { children: React.ReactNode }) {
   return (
-    <span className="inline-flex items-center rounded-full bg-[#F5A100]/10 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-[#B87200]">
+    <span className="inline-flex items-center rounded-full bg-[#F5A100]/15 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-[#F5A100]">
       {children}
     </span>
   );
@@ -76,13 +76,13 @@ function OpenQuestion({
 }) {
   return (
     <div className="mt-5">
-      <label className="mb-2 block text-sm text-neutral-500">{label}</label>
+      <label className="mb-2 block text-sm text-neutral-400">{label}</label>
       <textarea
         value={value}
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
         rows={3}
-        className="w-full resize-none rounded-xl border border-neutral-200 bg-neutral-50 p-3 text-sm text-neutral-800 outline-none focus:border-[#F5A100] focus:bg-white focus:ring-2 focus:ring-[#F5A100]/20"
+        className="w-full resize-none rounded-xl border border-neutral-700 bg-neutral-800 p-3 text-sm text-neutral-100 outline-none placeholder:text-neutral-400 focus:border-[#F5A100] focus:bg-neutral-800 focus:ring-2 focus:ring-[#F5A100]/20"
       />
     </div>
   );
@@ -105,7 +105,7 @@ function NavButtons({
         <button
           type="button"
           onClick={onBack}
-          className="rounded-full px-4 py-2.5 text-sm font-medium text-neutral-500 hover:text-neutral-700"
+          className="rounded-full px-4 py-2.5 text-sm font-medium text-neutral-400 hover:text-neutral-200"
         >
           Voltar
         </button>
@@ -116,7 +116,7 @@ function NavButtons({
         type="button"
         onClick={onNext}
         disabled={nextDisabled}
-        className="rounded-full bg-[#F5A100] px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#DE9200] disabled:cursor-not-allowed disabled:bg-neutral-300"
+        className="rounded-full bg-[#F5A100] px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#DE9200] disabled:cursor-not-allowed disabled:bg-neutral-700 disabled:text-neutral-400"
       >
         {nextLabel}
       </button>
@@ -134,8 +134,8 @@ export default function Home() {
   const progress = (STEP_INDEX[step] / 5) * 100;
 
   return (
-    <div className="flex min-h-full flex-1 flex-col bg-neutral-50">
-      <header className="border-b border-neutral-200 bg-white">
+    <div className="flex min-h-full flex-1 flex-col bg-neutral-950">
+      <header className="border-b border-neutral-800">
         <div className="mx-auto flex w-full max-w-md items-center justify-between px-4 py-4">
           <AlphaLogo />
         </div>
@@ -154,10 +154,10 @@ export default function Home() {
           <div className="flex flex-1 flex-col items-center justify-center py-10 text-center">
             {/* <AlphaMark className="mb-6 h-16 w-16" /> */}
             <img src="/logo-alpha.png" width={80} alt="" />
-            <h1 className="text-2xl font-bold mt-6 text-neutral-900">
+            <h1 className="text-2xl font-bold mt-6 text-white">
               O que você acha da Alpha?
             </h1>
-            <p className="mt-3 max-w-xs text-sm text-neutral-500">
+            <p className="mt-3 max-w-xs text-sm text-neutral-400">
               Sua opinião ajuda a gente a melhorar o marketing do seu
               restaurante. Leva menos de 2 minutos.
             </p>
@@ -174,7 +174,7 @@ export default function Home() {
         {step === "nps" && (
           <Card>
             <SectionLabel>Recomendação</SectionLabel>
-            <h2 className="mt-3 text-lg font-semibold text-neutral-900">
+            <h2 className="mt-3 text-lg font-semibold text-white">
               Em uma escala de 0 a 10, qual a probabilidade de você recomendar
               a Assessoria Alpha a outro empresário / dono de restaurante?
             </h2>
@@ -197,7 +197,7 @@ export default function Home() {
         {step === "csat" && (
           <Card>
             <SectionLabel>Satisfação</SectionLabel>
-            <h2 className="mt-3 text-lg font-semibold text-neutral-900">
+            <h2 className="mt-3 text-lg font-semibold text-white">
               De 0 a 10, o quão satisfeito você está com o atendimento da
               Alpha (agilidade, cordialidade, disponibilidade e clareza da
               equipe)?
@@ -211,7 +211,7 @@ export default function Home() {
               />
             </div>
 
-            <h2 className="mt-8 text-lg font-semibold text-neutral-900">
+            <h2 className="mt-8 text-lg font-semibold text-white">
               De 0 a 10, o quão satisfeito você está com os resultados que a
               Alpha vem entregando para você?
             </h2>
@@ -224,7 +224,7 @@ export default function Home() {
               />
             </div>
 
-            <h2 className="mt-8 text-lg font-semibold text-neutral-900">
+            <h2 className="mt-8 text-lg font-semibold text-white">
               De 0 a 10, o quão satisfeito você está com as entregas da Alpha
               (relatórios, ideias, estratégias e qualidade dos materiais)?
             </h2>
@@ -252,7 +252,7 @@ export default function Home() {
         {step === "cev" && (
           <Card>
             <SectionLabel>Valor emocional</SectionLabel>
-            <h2 className="mt-3 text-lg font-semibold text-neutral-900">
+            <h2 className="mt-3 text-lg font-semibold text-white">
               De 0 a 10, o quanto você se sente seguro e tranquilo por ter a
               Alpha cuidando do marketing da sua empresa?
             </h2>
@@ -265,7 +265,7 @@ export default function Home() {
               />
             </div>
 
-            <h2 className="mt-8 text-lg font-semibold text-neutral-900">
+            <h2 className="mt-8 text-lg font-semibold text-white">
               De 0 a 10, o quanto você se sente valorizado e bem cuidado como
               cliente da Alpha?
             </h2>
@@ -291,7 +291,7 @@ export default function Home() {
         {step === "ces" && (
           <Card>
             <SectionLabel>Esforço</SectionLabel>
-            <h2 className="mt-3 text-lg font-semibold text-neutral-900">
+            <h2 className="mt-3 text-lg font-semibold text-white">
               De 0 a 10, quando se tem algum problema, o quão fácil é resolver
               com a Alpha?
             </h2>
@@ -314,7 +314,7 @@ export default function Home() {
         {step === "closing" && (
           <Card>
             <SectionLabel>Para fechar</SectionLabel>
-            <h2 className="mt-3 text-lg font-semibold text-neutral-900">
+            <h2 className="mt-3 text-lg font-semibold text-white">
               Se você fosse um dos donos da Assessoria Alpha, o que você
               faria de diferente se estivesse na gestão da equipe que
               gerencia sua empresa?
@@ -335,11 +335,11 @@ export default function Home() {
 
         {step === "done" && (
           <div className="flex flex-1 flex-col items-center justify-center py-10 text-center">
-            <AlphaMark className="mb-6 h-16 w-16" />
-            <h1 className="text-2xl font-bold text-neutral-900">
+            <img src="/logo-alpha.png" width={80} alt="" />
+            <h1 className="text-2xl mt-6 font-bold text-white">
               Muito obrigado!
             </h1>
-            <p className="mt-3 max-w-xs text-sm text-neutral-500">
+            <p className="mt-3 max-w-xs text-sm text-neutral-400">
               Sua resposta foi registrada. Ela nos ajuda a melhorar o
               trabalho que fazemos pelo seu restaurante todos os dias.
             </p>
